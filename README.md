@@ -2,7 +2,8 @@
 
 # Writer Story 《作家物语》
 
-**A pixel-art life sim about a fifteen-year writing career — designed, programmed and written solo in Godot 4.**
+**A pixel-art life sim about a fifteen-year writing career, made in Godot 4.**
+**A solo project: I design, direct, test and edit; AI agents write most of the code and the first drafts.**
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -23,6 +24,7 @@
 ## Contents
 
 - [Overview](#overview)
+- [Why I Made It](#why-i-made-it)
 - [Project at a Glance](#project-at-a-glance)
 - [Key Features](#key-features)
 - [Screenshots](#screenshots)
@@ -45,23 +47,40 @@ watch it succeed or fail, and live with the career that results. It is inspired 
 Story*, but the central decision is an **aesthetic** one — *what is this book about, and how is it told* —
 and the numbers exist to give that decision consequences.
 
-**My role:** sole developer — game design, systems programming, UI, tooling and test infrastructure, and the
-game's Chinese prose (with English and Japanese localization). Pixel art was produced with image-generation
-tools against a written art bible and then integrated, cut and palette-checked by scripts I wrote.
+**My role:** sole developer. I own the design, the decisions and the acceptance of every change. AI tools
+produce most of the raw material, to my specifications:
+
+| | What I do | What the AI tools do |
+|---|---|---|
+| **Design** | Concept, core loop, rules, every final decision | Options and document drafts |
+| **Code** | Decide what to build and what counts as done; accept or reject by playing and by tests | Write most of the GDScript, the test harness and the tooling |
+| **Text** | Set the direction of the storylines; edit and approve | First drafts in Chinese; English and Japanese translations |
+| **Art** | Set the style, run the image generators, pick what goes in | Draft the image prompts; scripts that cut, place and check the images |
+| **Playtesting** | Play, write down what is wrong, decide what changes | Reproduce the problem from the attached save and find the cause |
 
 **Timeline:** design and prototyping from December 2025; the current repository's history runs from June
-2026 to today (1,440 commits).
+2026 to today (1,440+ commits).
+
+## Why I Made It
+
+This game comes from two things I have had for a long time. One is Kairosoft's *Game Dev Story*, which I
+played as a kid and have never really gotten over: the small studio, the slow accumulation, the years that
+only make sense looking back. The other is writing, which I have loved for as long as I have loved reading.
+
+I do not write for a living, and most likely never will. That is the ordinary case: for almost everyone who
+loves writing, it is the thing you do at night, around the job that actually pays. This game is for people
+who love to write, cannot live on it, and still like to imagine the version of their life where they could.
 
 ## Project at a Glance
 
 | | |
 |---|---|
 | **Engine / language** | Godot 4.6 · GDScript, statically typed |
-| **Code** | 271 scripts · ~101k lines — ~65k game, ~36k test probes and tooling · 56 scenes |
-| **Architecture** | 21 gameplay systems · 4 autoload singletons · event-bus messaging · 10 architecture decision records |
-| **Content** | 65 JSON data files · 2,911 localized strings × 3 languages · ~100,000 characters of Chinese prose |
+| **Code** | 271 scripts · ~102k lines — ~66k game, ~36k test probes and tooling · 56 scenes |
+| **Architecture** | 21 gameplay systems · 4 autoload singletons · one event bus with 86 signals · 10 architecture decision records |
+| **Content** | 65 JSON data files · 2,900+ localized UI strings × 3 languages · ~100,000 characters of Chinese prose |
 | **Game content** | 532 curated genre × theme × style compatibility rows · 119 work traits · 24 publishing channels · 21 endings · 54 achievements · 3 NPC storylines with 100+ conditional beats |
-| **Design docs** | 20 system design documents (GDDs) |
+| **Design docs** | 19 system design documents (GDDs) |
 | **Quality** | 10-stage automated test harness on every push (Linux CI) · 100 logged playtest rounds |
 
 ## Key Features
@@ -83,70 +102,70 @@ tools against a written art bible and then integrated, cut and palette-checked b
   conditions, never by a timeline, and bend around the kind of writer you have actually become.
 - **21 endings** decided by what you wrote over fifteen years, with a live "keep writing like this →"
   forecast on screen.
-- **Fully keyboard/controller playable**, trilingual (Chinese / English / Japanese), four UI themes.
+- **Fully playable from the keyboard**, trilingual (Chinese / English / Japanese), four UI themes.
 
 ## Screenshots
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/14-writing-screen.png" alt="Writing screen"></td>
 <td width="50%"><img src="docs/screenshots/02-create-genre.png" alt="Choosing a genre"></td>
+<td width="50%"><img src="docs/screenshots/04-create-commit.png" alt="Committing to a book"></td>
+</tr>
+<tr>
+<td><b>Choosing a genre.</b> Twelve genres, most locked on day one — progression is gated by what you have
+actually written, not by a level. Each choice narrows the next: the theme list depends on the genre.</td>
+<td><b>The commitment step.</b> Compatibility is hidden until you have written a combination once. Length and
+ambition set the completion ceiling.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/14-writing-screen.png" alt="Writing screen"></td>
+<td><img src="docs/screenshots/05-publish-channels.png" alt="Publishing channels"></td>
 </tr>
 <tr>
 <td><b>Writing a book.</b> The six-dimension radar grows month by month; the "this month" card shows what
-moved and why. Abilities, word count and the month's news sit around it.</td>
-<td><b>Choosing a genre.</b> Twelve genres, most locked on day one — progression is gated by what you have
-actually written, not by a level.</td>
+moved. Abilities, word count and the month's news sit around it.</td>
+<td><b>Where to send it.</b> Channels are places with personalities, not rungs on a ladder. "Polish first" and
+"Save to Shelf" are real options.</td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/03-create-theme.png" alt="Choosing a theme"></td>
-<td><img src="docs/screenshots/04-create-commit.png" alt="Committing to a book"></td>
-</tr>
-<tr>
-<td><b>Each axis narrows the next.</b> The theme list is scoped by the genre you just picked — this is why
-creation is a wizard, not three dropdowns.</td>
-<td><b>The commitment step.</b> "Compatibility: unknown — write it to find out." Length and ambition set
-the completion ceiling. The small card is a one-time teaching card.</td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/05-publish-channels.png" alt="Publishing channels"></td>
 <td><img src="docs/screenshots/06-book-page.png" alt="A book's file"></td>
-</tr>
-<tr>
-<td><b>Where to send it.</b> Channels are places with personalities, not rungs on a ladder. "Polish first"
-and "Keep it on the shelf" are real options.</td>
-<td><b>Every book keeps a file</b> — scores, income by stream, prizes it can still enter, and six verbs for
-what you can still do with it. A greyed verb says why.</td>
-</tr>
-<tr>
 <td><img src="docs/screenshots/07-ceremony.png" alt="Award final judging"></td>
+</tr>
+<tr>
+<td><b>Every book keeps a file</b> — scores, income by stream, prizes, and six verbs for what you can still do
+with it. A greyed verb says why.</td>
+<td><b>Final judging.</b> Both books on one radar, weighted by the award's rubric, then seven sealed ballots.
+This one won 4–3, and the numbers behind it stay on screen.</td>
+</tr>
+<tr>
 <td><img src="docs/screenshots/08-year-ledger.png" alt="Year-end ledger"></td>
-</tr>
-<tr>
-<td><b>Final judging.</b> Both books on one radar, weighted by the award's rubric; seven sealed ballots.
-This one lost 2–5, and the screen shows exactly where.</td>
-<td><b>Each December the year is closed like a ledger</b> — earnings by book, words written, standing.
-Fifteen of these pages make the career.</td>
-</tr>
-<tr>
 <td><img src="docs/screenshots/09-peers.png" alt="The literary world"></td>
-<td><img src="docs/screenshots/10-mentor-beat.png" alt="A mentor story beat"></td>
 </tr>
 <tr>
+<td><b>Every year closes like a ledger</b> — earnings by book, words written, standing, and what was new.
+Fifteen of these make the career.</td>
 <td><b>The literary world.</b> The game infers which lane you are in from your recent books (with
 hysteresis, so one experiment does not relabel you), and the storylines follow.</td>
-<td><b>A story beat.</b> About a hundred of these across three relationships, each gated by conditions on
-your actual career.</td>
 </tr>
 <tr>
+<td><img src="docs/screenshots/10-mentor-beat.png" alt="A mentor story beat"></td>
 <td><img src="docs/screenshots/11-chronicle.png" alt="Career chronicle"></td>
+</tr>
+<tr>
+<td><b>A story beat.</b> More than a hundred of these across six characters, each gated by conditions on your
+actual career.</td>
+<td><b>The chronicle.</b> Every finished book is a ticket on the curve and every award a star; each opens that
+book's file.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/15-ending.png" alt="The last page"></td>
 <td><img src="docs/screenshots/12-playtest-tool.png" alt="In-game playtest logger"></td>
 </tr>
 <tr>
-<td><b>The chronicle.</b> Every published book is a ticket on the curve and every award a star; each
-opens that book's file. The fifteen-year shape is only visible from here.</td>
-<td><b>Tooling I built for myself:</b> one key during play opens a tagged note that attaches a screenshot
-and a full save of the game at that instant. All 100 playtest rounds went through it.</td>
+<td><b>The last page.</b> Fifteen years as one shelf: spine height is length, a gold band is an award, a dashed
+outline is a book that never went out.</td>
+<td><b>A tool made for this project:</b> one key during play opens a tagged note that attaches a screenshot
+and a full save of the game at that instant. It has recorded more than 700 notes so far.</td>
 </tr>
 </table>
 
@@ -198,6 +217,7 @@ flowchart LR
     end
     J --> DM
     T --> DM
+    ML -- runs each month --> S1
     ML -- emits --> EB
     EB -- signals --> S1
     S1 -- signals --> EB
@@ -207,20 +227,20 @@ flowchart LR
     MV --> C
 ```
 
-- **Systems never call each other.** Each gameplay system is a standalone node in its own file and talks
-  only through signals on the event bus. The month loop is the only clock. Any system can be exercised in
-  isolation by emitting the signals it listens for — which is exactly what the test harness does.
-- **UI is a separate layer.** Screen controllers never reach into gameplay systems; they listen to the same
-  bus and send signals up to one orchestrating view. As that view grew, cohesive slices were extracted into
-  presenters, enforced by a per-file line-count ceiling in CI.
+- **One clock, one bus.** Each gameplay system is a plain node in its own file. The month loop is the only
+  clock and runs them in a fixed order; what happened is announced on an event bus, and screens and other
+  systems react to that. About half of them also use another system directly; those references
+  are passed in from one wiring point, so a test can build a system with only what it needs.
+- **UI is a separate layer.** Windows and components show state and report the player's choices upward;
+  calls that change the game go through one main view and its presenters. As that view grew, cohesive slices
+  were moved out into presenters, and a per-file line-count ceiling in CI keeps it from growing back.
 - **Content is data.** Genres, themes, styles, traits, events, channels, endings, achievements and the NPC
   storylines all live in JSON. Trigger conditions are strings (`works_published>=2 and signed_ever>=1`)
   interpreted by **one shared condition evaluator** with one vocabulary, and a lint gate rejects unknown
-  terms at build time — a typo in a data file fails the build instead of silently making a story beat
-  unreachable.
-- **Localization is structural.** Every player-visible string goes through `tr()` from the first line of
-  code. The CSV is the only source of truth in git; compiled translation binaries are regenerated on every
-  import and never committed.
+  terms — a typo in a data file fails the tests instead of silently making a story beat unreachable.
+- **Localization is structural.** UI text goes through `tr()` and one CSV; story text carries its three
+  languages side by side in the data files. Compiled translation binaries are regenerated on every import and
+  never committed.
 - **Determinism where it matters.** Market eras, monthly rankings, award fields and opponents are pure
   functions of `(seed, month)`, so a reopened window shows the same numbers and a bug at month 94 can be
   replayed from month 1.
@@ -248,11 +268,11 @@ disappeared without any new discipline.
 
 **3. A window the player could not dismiss.**
 *Problem:* rare soft-locks. *Cause:* two independent overlay systems (in-world windows and a modal queue)
-could be open at once. *Solution:* a **modal-layer gate** that asserts the two stacks are mutually exclusive
-across every sequence the game can produce.
+could be open at once. *Solution:* a **modal-layer gate** that
+plays the window sequences most likely to clash and asserts that the two stacks are never open together.
 
 **4. Keyboard players trapped or crashing.**
-*Problem:* a keyboard-only playthrough found six unreachable controls, and one crash in which two
+*Problem:* a keyboard-only playthrough found controls that could not be reached, and one crash in which two
 focus-containment nets fought over focus until the process died. *Solution:* the crash became an assertable
 failure, and a **keyboard walker** now explores every surface using the engine's own focus resolution
 (a BFS over focus neighbors), asserting each control is reachable. New windows must join its roster in the
@@ -275,7 +295,7 @@ success line. *Solution:* any script error in a gate's output is a failure, and 
 heartbeat — how many checks it actually reached — so "green" has to be earned.
 
 **8. A recent example, start to finish: "Why are all the opponent's scores 36?"**
-A playtester noticed that early-game award opponents had six identical scores. *Root cause:* the award
+During a playtest I noticed that early-game award opponents had six identical scores. *Root cause:* the award
 screen borrowed its opponent "shape" from the sparring system, which had later gained an absolute floor of
 50 — early-game players sit below it, so all six dimensions were clamped flat before being scaled. A tuning
 change in one system had leaked into another through a shared helper. *Fix:* the award screen now builds
@@ -293,9 +313,9 @@ clicks through all 34 steps on every CI run.
 
 ## Testing & Quality
 
-One command runs the whole gate in about three minutes and returns a meaningful exit code; CI re-runs it
-on Linux for every push to catch what one macOS machine cannot (case-sensitive paths, uncommitted assets,
-build products that only regenerate from a clean clone).
+One command runs the whole gate in about 12 minutes on my machine and returns a meaningful exit code. CI re-runs
+it on Linux for every push (about 16 minutes, including setup) to catch what one macOS machine cannot:
+case-sensitive paths, uncommitted assets, build products that only regenerate from a clean clone.
 
 | Stage | What it proves |
 |---|---|
@@ -309,8 +329,8 @@ build products that only regenerate from a clean clone).
 
 Alongside it, a **scripted player** plays complete fifteen-year runs headlessly from fixed seeds. It drives
 the **balance** measurement above, a **coverage matrix** of which content actually fired across thirteen
-play styles (content silent for two campaigns goes on an orphan list), and a **narrative-consistency
-oracle** that captures every line shown to the player with the world state at that instant and fails the
+play styles (content silent for two campaigns goes on an orphan list), and a
+**narrative-consistency oracle** that captures every line shown to the player with the world state at that instant and fails the
 run on contradictions — "you've stopped writing" mid-manuscript, a prize congratulated before the ceremony,
 the same sentence twice on one screen.
 
@@ -331,7 +351,8 @@ The game has been through **100 logged playtest rounds**. The loop:
 5. Update the design document in the same commit.
 
 Because every note carries a complete save, "something felt off around year twelve" becomes a reproducible
-case — the screenshots on this page were taken by loading those saves.
+case — the screenshots on this page were taken by loading those saves, with book titles
+and pen names swapped for display.
 
 ## AI-Assisted Development
 
@@ -347,6 +368,10 @@ does most of the typing and I do the specifying, adjudicating and verifying.
   prose drafts, which I then edit to hold one voice across thousands of short pieces. Early on I also ran
   **Qwen3 4B locally on Ollama** for translation, and learned where a small model's context limit ends its
   usefulness.
+- **Across model generations** (Opus 4.7 through 5.6, Fable 5 and 5.1): early on, work had to be cut into
+  small, tightly specified pieces. Later models can take one objective with its constraints and read what
+  they need. That moved the bottleneck from *specifying* to *verifying*, which is why the test harness kept
+  growing over the same months.
 
 **Where it is confidently wrong** — real cases from this repository: a sync script that assumed a key order
 and shifted every entry in one file by one; a lint rule too loose on its first run; agents trusting a stale
@@ -366,7 +391,7 @@ that keeps proving it.
 - **Design for the decision, not the numbers.** Making the core choice aesthetic changed everything
   downstream — UI copy, progression gating, even how failure is presented.
 - **Tests are a product.** Every harness stage exists because a bug of that class reached a playtest; the
-  harness went from 5 stages / 18 seconds to 10 stages / ~3 minutes, and each addition was earned.
+  harness went from 5 stages in 18 seconds to 10 stages in about 12 minutes, and each addition was earned.
 - **Make bad states unrepresentable before adding discipline.** Removing committed translation binaries
   beat any checklist.
 - **A gate you have not seen fail is decoration.** Negative-testing every new check caught several that
@@ -377,11 +402,12 @@ that keeps proving it.
 ## Status & Roadmap
 
 - ✅ Playable end to end: all 180 months, 21 endings, both literary tracks, three NPC storylines.
-- ✅ Trilingual UI, keyboard/controller support, four themes, Windows and macOS export pipeline, Steam
+- ✅ Trilingual UI, full keyboard support, four themes, Windows and macOS export pipeline, Steam
   integration wired.
-- 🔧 In progress: balance pass after a full human playthrough, minimal audio package, native-speaker
-  proofreading for English and Japanese.
-- 🗓 Planned: Steam store release.
+- 🔧 Now: giving each book a face — covers assembled from the game's own pixel icons, real titles, and a score
+  read against your skill at the time.
+- 🗓 Queued, not started: balance pass, a minimal audio package, native-speaker proofreading for English and
+  Japanese, game-controller testing, Steam store release.
 
 ## Source Code & Contact
 
